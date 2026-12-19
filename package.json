@@ -38,20 +38,20 @@
 		"build": "tsc --build",
 		"fmt": "dprint fmt",
 		"fmt:check": "dprint check",
-		"typecheck": "tsc --noEmit",
-		"typecheck:test": "tsc -p tsconfig.test.json",
-		"test": "bun test ./src --coverage --coverage-reporter=text --coverage-reporter=lcov",
+		"typecheck": "bun check",
+		"typecheck:test": "bun check -p tsconfig.test.json",
+		"test": "bun test ./src --coverage-reporter=text --coverage-reporter=lcov",
 		"test:watch": "bun test ./src --watch --coverage"
 	},
 	"dependencies": {
 		"@sentry/node": "^11.8.0"
 	},
 	"devDependencies": {
-		"@types/bun": "^1.4.3",
+		"@types/bun": "^1.5.0",
 		"@types/node": "^26.6.5",
 		"dprint": "~0.64.1",
 		"log4js": "^6.9.1",
-		"typescript": "~7.0.2"
+		"typescript": "~7.1.2"
 	},
 	"peerDependencies": {
 		"log4js": ">=6"
