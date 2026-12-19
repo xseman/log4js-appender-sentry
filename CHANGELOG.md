@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.2.1](https://github.com/xseman/log4js-appender-sentry/compare/v0.2.0...v0.2.1) (2026-12-19)
+
+
+### Documentation
+
+* replace the drawio diagram with a mermaid sequence diagram ([9e0f779](https://github.com/xseman/log4js-appender-sentry/commit/9e0f7799e15bf79b8db045854138ad5960852a1a))
+
+
+### Build System
+
+* move to Bun 1.5 and TypeScript 7.1.2 ([#9](https://github.com/xseman/log4js-appender-sentry/issues/9)) ([dd8567f](https://github.com/xseman/log4js-appender-sentry/commit/dd8567f20a86c0f8d2c81999a5a6438b33938836))
+
+
+### Maintenance
+
+* bump xseman/coverage to v0.4.1 ([#10](https://github.com/xseman/log4js-appender-sentry/issues/10)) ([a8c2ab6](https://github.com/xseman/log4js-appender-sentry/commit/a8c2ab6364071d1b9e75df7536315342306b5ad3))
+
 ## [0.2.0](https://github.com/xseman/log4js-appender-sentry/compare/v0.1.2...v0.2.0) (2026-10-21)
 
 
