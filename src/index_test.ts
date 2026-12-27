@@ -126,6 +126,19 @@ describe("sentry appender", () => {
 });
 
 describe("configure", () => {
+	test("log4js knows the type of the config", () => {
+		const valid = {
+			type: "log4js-appender-sentry",
+			dsn: "https://public@example.com/1",
+		} satisfies log4js.Appenders["SentryAppender"];
+
+		// checked by typecheck:test, `any` in the module augmentation would accept it
+		// @ts-expect-error: dsn is missing
+		({ type: valid.type }) satisfies log4js.Appenders["SentryAppender"];
+		// @ts-expect-error: unknown option
+		({ ...valid, dns: "" }) satisfies log4js.Appenders["SentryAppender"];
+	});
+
 	test("log4js.shutdown calls back after the appender is closed", async () => {
 		const { events, server, dsn } = startSentry();
 		stop = () => server.stop(true);

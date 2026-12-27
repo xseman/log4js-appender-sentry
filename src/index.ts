@@ -29,11 +29,16 @@ export interface Config extends NodeOptions {
 	user?: User;
 }
 
+/**
+ * Declared here because `Config` inside the log4js module is its own type, an alias of `any`
+ */
+interface SentryAppenderConfig extends Config {
+	type: "log4js-appender-sentry";
+}
+
 declare module "log4js" {
 	interface Appenders {
-		SentryAppender: {
-			type: "log4js-appender-sentry";
-		} & Config;
+		SentryAppender: SentryAppenderConfig;
 	}
 }
 
@@ -94,11 +99,15 @@ export function sentry(
 	return appender;
 }
 
+/**
+ * The parameters after `config` are optional only for the type of `type: { configure }`
+ * in log4js, which always passes them
+ */
 export function configure(
 	config: Config,
-	layouts: LayoutsParam,
-	_findAppender: () => AppenderFunction,
-	levels: Levels,
+	layouts?: LayoutsParam,
+	_findAppender?: () => AppenderFunction,
+	levels?: Levels,
 ): AppenderFunction {
-	return sentry(config, levels, layouts.basicLayout);
+	return sentry(config, levels!, layouts!.basicLayout);
 }
